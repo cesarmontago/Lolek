@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Éxodo Lolek</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #1e293b;
+      /* fondo oscuro */
+      color: white;
+      font-family: 'Baloo 2';
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #7ec8e3;
+      /* azul cielo suave */
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(110, 193, 228, 0.4);
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #0a72b9;
+      user-select: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #0a72b9;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #044a6f;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    /* Carrusel */
+    .carousel-item img {
+      max-height: 550px;
+      /* O el alto que desees */
+      object-fit: cover;
+      /* Para que la imagen no se deforme */
+      border-radius: 15px;
+    }
+
+    /* Valores */
+    .card {
+      background-color: #234967;
+      border: none;
+      border-radius: 12px;
+      color: #cde6f7;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(110, 193, 228, 0.3);
+    }
+
+
+    .card-img-top {
+      height: 200px;
+      /*   EP  */
+      object-fit: cover;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(110, 193, 228, 0.6);
+    }
+
+    .card img {
+      border-radius: 12px 12px 0 0;
+      max-height: 250px;
+      object-fit: cover;
+    }
+
+    /*MODAL PAÑOLETAS*/
+
+    .card {
+      background-color: #343a40;
+      color: white;
+      border: none;
+    }
+
+    #modalPanoletas .modal-body {
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+
+
+    /*AQUI ESTA EL CSS DE LOS MODAL CARD VALORES FUNDAMENTALES*/
+    .card img {
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      background-color: #2c2f33;
+      color: white;
+    }
+
+    .modal img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .container {
+      padding-top: 50px;
+    }
+
+    /*AQUI TERMINA MODAL PAÑOLETAS*/
+    .card-body {
+      padding: 1rem;
+      font-size: 1rem;
+    }
+
+    h2.section-title {
+      font-family: 'Great Vibes', cursive;
+      color: #6ec1e4;
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    /*AQUI EMPIEZA TEXTO CARDS*/
+    .titulo-color {
+      color: rgb(221, 255, 0);
+      font-weight: bold;
+    }
+
+    .titulo-significado {
+      color: rgb(221, 255, 0);
+      font-weight: bold;
+    }
+
+    /*CSS adicional (para garantizar scroll interno)*/
+    #modalPanoletas .modal-body {
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    /*AQUI TERMINA TEXTO CARDS*/
+    footer {
+      background-color: #0a2342;
+      padding: 1rem;
+      color: #7ba7c7;
+      text-align: center;
+      user-select: none;
+    }
+
+    footer img {
+      height: 40px;
+      margin-bottom: 0.5rem;
+    }
+
+    footer a {
+      color: #6ec1e4;
+      margin: 0 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal Login */
+    .modal-content {
+      background-color: #234967;
+      color: white;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .modal-header {
+      border-bottom: none;
+      justify-content: center;
+    }
+
+    .modal-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #6ec1e4;
+    }
+
+    .form-control {
+      background-color: #1e293b;
+      border: none;
+      border-radius: 8px;
+      color: white;
+    }
+
+    .form-control:focus {
+      background-color: #164273;
+      box-shadow: 0 0 8px #6ec1e4;
+      color: white;
+      outline: none;
+    }
+
+    .btn-login {
+      background-color: #6ec1e4;
+      border: none;
+      width: 100%;
+      padding: 0.75rem;
+      font-weight: 600;
+      color: #1e293b;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .btn-login:hover {
+      background-color: #4a85c8;
+      color: white;
+    }
+
+    .forgot-pass {
+      display: block;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      text-align: right;
+      color: #6ec1e4;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .forgot-pass:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        gap: 1rem;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+    
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Éxodo Lolek</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#valores">Valores</a>
+      <a href="#mistica">Mística</a>
+      <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar Sesión</a>
+    </nav>
+  </header>
+  <!--HEADER-->
+  <main>
+    <!-- Sección Inicio con carrusel -->
+    <section id="inicio" class="mb-5">
+      <h2 class="section-title">Bienvenidos a Éxodo Lolek</h2>
+      <div id="carouselActividades" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner rounded-4 shadow-lg">
+          <div class="carousel-item active">
+            <img src="../img/1.jpg" class="d-block w-100" alt="Lolek1" />
+          </div>
+          <div class="carousel-item">
+            <img src="../img/2.jpg" class="d-block w-100" alt="Lolek 2" />
+          </div>
+          <div class="carousel-item">
+            <img src="../img/3.jpg" class="d-block w-100" alt="Lolek 3" />
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselActividades" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselActividades" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sección Valores -->
+    <section id="valores" class="mb-5">
+      <h2 class="section-title">Nuestros 5 Valores Fundamentales</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card h-100">
+            <img src="../img/4.1.jpg" class="card-img-top" alt="Valor Religioso" />
+            <div class="card-body">
+              <h5 class="card-title">Religioso</h5>
+              <p class="card-text">Área de: <br>
+
+                • El encuentro con Dios.<br>
+                • El discernimiento. <br>
+                • La vida de oración.<br>
+                • La vida sacramental.<br>
+                • Asunción de los valores del Reino.<br>
+                • Conocimiento de nuestra fe eclesial.<br>
+                • El servicio a los demás en la sociedad e Iglesia.<br></p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="https://source.unsplash.com/400x200/?exercise,fitness" class="card-img-top" alt="Valor Físico" />
+            <div class="card-body">
+              <h5 class="card-title">Físico</h5>
+              <p class="card-text">Área de:<br>
+
+                • La valoración y el cuidado del cuerpo.<br>
+
+                • La salud.<br>
+
+                • La higiene.<br>
+
+                • La alimentación.<br>
+
+                • El ejercicio.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="https://source.unsplash.com/400x200/?culture,art" class="card-img-top" alt="Valor Cultural" />
+            <div class="card-body">
+              <h5 class="card-title">Cultural</h5>
+              <p class="card-text">Área de:<br>
+                • El conocimiento crítico del entorno.<br>
+
+                • La asertividad en las relaciones.<br>
+
+                • La visión amplia de la reaalidad.<br>
+
+                • El aprecio de las raíces culturales.<br>
+
+                • La valoración de la interculturidad.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="https://source.unsplash.com/400x200/?technology,innovation" class="card-img-top"
+              alt="Valor Técnico" />
+            <div class="card-body">
+              <h5 class="card-title">Técnico</h5>
+              <p class="card-text">Área de:<br>
+
+                • La creatividad e innovación.<br>
+
+                • El desarrollo y aplicación de habilidades.<br>
+
+                • El ingenio para resolver problemas.<br></p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="../img/9.1.jpg" class="card-img-top" alt="Valor Psicosocial" />
+            <div class="card-body">
+              <h5 class="card-title">Psicosocial</h5>
+              <p class="card-text">Área de:<br>
+
+                • Conocimiento y valoración de la propia dignidad y del entorno en que vivimos.<br>
+
+                • Conocimiento de las propias habilidades y de los recursos del mundo en que existimos.<br>
+
+                • Conciencia de sí mismos y movimientos internos.<br>
+
+                • Capacidad de vincularse compasiva, empática y creativamente consigo mismo, con los demás y el
+                entorno.<br>
+
+                • Capacidad de cambio y desarrollo personal e innovación social y eclesial.<br></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Mística -->
+    <section id="mistica" class="py-5 bg-dark text-white text-center">
+      <div class="container">
+        <h2 class="modal-title">Nuestra Mística</h2><br>
+        <div class="row g-4">
+
+          <!-- Pañoletas -->
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm bg-secondary text-white">
+              <img src="../Pañoletas/PañoletasJuntas.png" class="card-img-top" alt="Pañoletas">
+              <div class="card-body">
+                <h5 class="card-title">Pañoletas</h5>
+                <p class="card-text">En Éxodo Lolek La pañoleta es un símbolo muy importante y de gran valor, representa
+                  el esfuerzo y el trabajo, la dedicación y el crecimiento espiritual, todo ello logrado con el amor y
+                  el Caminar para y con Cristo.
+                </p>
+                <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalPanoletas">Ver más</button>
+              </div>
+            </div>
+          </div>
+          <!-- Arca -->
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm bg-secondary text-white">
+              <img src="images/placeholder_arca.jpg" class="card-img-top" alt="Arca">
+              <div class="card-body">
+                <h5 class="card-title">Arca</h5>
+                <p class="card-text">Símbolo de alianza y camino espiritual.</p>
+                <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalArca">Ver más</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estandarte -->
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm bg-secondary text-white">
+              <img src="images/placeholder_estandarte.jpg" class="card-img-top" alt="Estandarte">
+              <div class="card-body">
+                <h5 class="card-title">Estandarte</h5>
+                <p class="card-text">Nos guía y representa en comunidad.</p>
+                <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalEstandarte">Ver
+                  más</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mascota -->
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm bg-secondary text-white">
+              <img src="images/placeholder_mascota.jpg" class="card-img-top" alt="Mascota">
+              <div class="card-body">
+                <h5 class="card-title">Mascota</h5>
+                <p class="card-text">Identidad alegre y cercana del grupo.</p>
+                <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalMascota">Ver
+                  más</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL PAÑOLETAS COMPLETO -->
+    <div class="modal fade" id="modalPanoletas" tabindex="-1" aria-labelledby="modalPanoletasLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content bg-dark text-white">
+
+          <!-- Encabezado -->
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalPanoletasLabel">Cargos de las Pañoletas</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+
+          <!-- CUERPO CON SCROLL -->
+          <div class="modal-body">
+            <div class="container text-center">
+              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+                <!-- Tarjeta Subjefe -->
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/Subjefe.png" class="card-img-top" alt="Subjefe">
+                    <div class="card-body">
+                      <h5 class="card-title">Subjefe</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalSubjefe')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tarjeta Jefe -->
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/Jefe.png" class="card-img-top" alt="Jefe">
+                    <div class="card-body">
+                      <h5 class="card-title">Jefe</h5>
+                      <button class="btn btn-primary" onclick="abrirModalConCierre('modalPanoletas', 'modalJefe')">Ver
+                        más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tarjeta Subjefe de Jefes -->
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/subjefe_Jefes.png" class="card-img-top" alt="Subjefe de Jefes">
+                    <div class="card-body">
+                      <h5 class="card-title">Subjefe de Jefes</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalSubjefeJefes')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tarjeta Jefe de Jefes -->
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/Jefe_Jefes.png" class="card-img-top" alt="Jefe de Jefes">
+                    <div class="card-body">
+                      <h5 class="card-title">Jefe de Jefes</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalJefeJefes')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/Servicio.png" class="card-img-top" alt="Dirigente en Servicio">
+                    <div class="card-body">
+                      <h5 class="card-title">Dirigente en Servicio</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalDirigenteServicio')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/Nombrado.png" class="card-img-top" alt="Dirigente Nombrado">
+                    <div class="card-body">
+                      <h5 class="card-title">Dirigente Nombrado</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalDirigenteNombrado')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/CoordinaCARD.png" class="card-img-top" alt="Coordinador">
+                    <div class="card-body">
+                      <h5 class="card-title">Coordinador</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalCoordinador')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/AsesorCard.png" class="card-img-top" alt="Asesores Laicos">
+                    <div class="card-body">
+                      <h5 class="card-title">Asesores Laicos</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalAsesoresLaicos')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/ReligiosoCARD.png" class="card-img-top" alt="Asesor Religioso">
+                    <div class="card-body">
+                      <h5 class="card-title">Asesor Religioso</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalAsesorReligioso')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/ExoditoEgresadoCARD.png" class="card-img-top" alt="Egresado Exodito">
+                    <div class="card-body">
+                      <h5 class="card-title">Exodito Egresado</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalEgresadoExodito')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/DiriEgresadoCARD.png" class="card-img-top" alt="Dirigente Egresado">
+                    <div class="card-body">
+                      <h5 class="card-title">Dirigente Egresado</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalDirigenteEgresado')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card h-100">
+                    <img src="../Pañoletas/AsesorEgresadoCARD.png" class="card-img-top" alt="Egresados Asesores">
+                    <div class="card-body">
+                      <h5 class="card-title">Asesores Egresados</h5>
+                      <button class="btn btn-primary"
+                        onclick="abrirModalConCierre('modalPanoletas', 'modalEgresadosAsesores')">Ver más</button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- modal-content -->
+    </div> <!-- modal-dialog -->
+    </div> <!-- modal fade -->
+
+    <!--AQUI COMIENZAN LOS MODALES -->
+    <!-- Modal Subjefe -->
+    <div class="modal fade" id="modalSubjefe" tabindex="-1" aria-labelledby="subjefeLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="subjefeLabel">Cargo Subjefe de Tribu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Subjefe.png" alt="Subjefe" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Azul Rey con borde blanco<br>
+              <span class="titulo-color">Significado:</span><br>
+              Representando la etapa del seminarista, en donde hace uso de la cota en color blanco y el fajín en color
+              Azul Rey.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Jefe -->
+    <div class="modal fade" id="modalJefe" tabindex="-1" aria-labelledby="jefeLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="jefeLabel">Cargo Jefe de Tribu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Jefe.png" alt="Jefe" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Azul Rey con borde negro<br>
+              <span class="titulo-color">Significado:</span><br>
+              Representa también la etapa y formación en el seminario, haciendo alusión al color negro de la Sotana que
+              utiliza el seminarista y el tono azul del fajín.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal SubJefe de jefes -->
+    <div class="modal fade" id="modalSubjefeJefes" tabindex="-1" aria-labelledby="subjefeJefesLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="subjefeJefesLabel">Cargo Subjefe de Jefes</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/subjefe_Jefes.png" alt="Subjefe de Jefes" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Negro con borde azul<br>
+              <span class="titulo-color">Significado:</span><br>
+              Simboliza los momentos finales de la formación en el seminario, reconociendo el amor hacia a Jesús y el
+              llamado, cumpliendo con la misión y la Vocación. Se centra en la Sotana en color negro y el borde será en
+              azul por el fajín del Seminarista, que de forma próxima podrá ser ordenado Diacono que es la primera
+              jerarquía del Orden Sacerdotal
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Jefe de jefes -->
+    <div class="modal fade" id="modalJefeJefes" tabindex="-1" aria-labelledby="jefeJefesLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="jefeJefesLabel">Cargo Jefe de Jefes</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Jefe_Jefes.png" alt="Jefe de Jefes" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Negro con borde blanco.<br>
+              <span class="titulo-color">Significado:</span><br>
+              Refleja la vestimenta del Presbítero: La sotana en color negro y el blanco del alzacuellos. “El color
+              negro recuerda a todos que el que lo lleva ha muerto al mundo. Todas las vanidades del siglo han muerto
+              para ese ser humano que ya sólo ha de vivir de Dios. El color blanco del alzacuellos simboliza la pureza
+              del alma.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Dirigente en Servicio -->
+    <div class="modal fade" id="modalDirigenteServicio" tabindex="-1" aria-labelledby="dirigenteServicioLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="dirigenteServicioLabel">Cargo Dirigente en Servicio</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Servicio.png" alt="Dirigente en Servicio" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Violeta con borde negro<br>
+              <span class="titulo-color">Significado:</span><br>
+              Basado en la vestimenta del Obispo, obtener esta pañoleta ha sido el resultado del esfuerzo, pero sobre
+              todo del amor a Dios y el Caminar con y para con Cristo. El borde Representa pues el hábito coral en color
+              negro y la pañoleta resalta el tono particular que es en color violáceo, “rojo amaranto”, que se llama así
+              en referencia al color de la flor de amaranto. Se asemeja al color fucsia.
+              Como tiene un color similar a la púrpura, tiene un valor simbólico que apunta a la tarea del obispo de
+              gobernar su diócesis local y en este caso el Dirigente guiará y pastoreara a la tribu que le ha sido
+              asignada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Dirigente Nombrado -->
+    <div class="modal fade" id="modalDirigenteNombrado" tabindex="-1" aria-labelledby="dirigenteNombradoLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="dirigenteNombradoLabel">Cargo Dirigente Nombrado</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Nombrado.png" alt="Dirigente Nombrado" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Rojo con borde Blanco<br>
+              <span class="titulo-color">Significado:</span><br>
+              Guarda el simbolismo del Cardenal, conocidos como “Príncipes la de la Iglesia”, es la Jerarquía previa al
+              Papa y pueden acceder al Conclave para ser electo Papa a quien el Espíritu Santo designe a través de su
+              votación. Así el dirigente nombrado puede ser aspirante a Coordinador y Subcoordinador y pueden tomar
+              decisiones como si fuese el Colegio Cardenalicio.
+              La pañoleta representa el Color Rojo de la Sotana del Cardenal, la muceta y birreta, que son de color
+              Sangre tal y como lo dice en rito de la orden del Cardenal como dice el mismo rito de esa ceremonia, «para
+              significar que deben estar dispuestos a portarse con fortaleza, hasta el derramamiento de la sangre, por
+              el incremento de la fe cristiana, por la paz y la tranquilidad del Pueblo de Dios y por la libertad y la
+              difusión de la Santa Iglesia Romana». En cambio, el color blanco representa la Cota que porta sobre el
+              habito rojo el Cardenal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Coordinador -->
+    <div class="modal fade" id="modalCoordinador" tabindex="-1" aria-labelledby="coordinadorLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="coordinadorLabel">Cargo Coordinador</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Coordinador (2).png" alt="Coordinador" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Blanco con borde rojo y tinto<br>
+              <span class="titulo-color">Significado:</span><br>
+              Representa al color Blanco del Papa, pues el coordinador es electo de entre los Dirigentes Nombrados. Se
+              resalta el Color Rojo en el borde de la pañoleta basado en la capa Pluvial que se representa en la imagen
+              oficial del San Juan Pablo II, acompañado del color Tinto que representa la Vid, basado en la cita Juan
+              15, 5 “Yo soy la vid, ustedes los sarmientos. El que permanece en mí y yo en él, da mucho fruto,”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Asesor Laico -->
+    <div class="modal fade" id="modalAsesoresLaicos" tabindex="-1" aria-labelledby="asesoresLaicosLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="asesoresLaicosLabel">Cargo Asesores Laicos</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/AsesorLaico.png" alt="Asesores Laicos" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Blanco con borde Café fuerte y amarillo<br>
+              <span class="titulo-color">Significado:</span><br>
+              El color de la Pañoleta del equipo de Asesores en color blanco Representa la Pureza reflejada en el Alba
+              de los ornamentos sacerdotales, el borde amarillo el origen de la Santa Sede, el Vaticano y el color café
+              el color del tronco de la Zarza ardiendo que en el Libro del Exodo hizo el llamado a Moisés.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Asesor Religioso -->
+    <div class="modal fade" id="modalAsesorReligioso" tabindex="-1" aria-labelledby="asesorReligiosoLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="asesorReligiosoLabel">Cargo Asesor Religioso</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/Asesor Religioso.png" alt="Asesor Religioso" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Blanca con borde rojo y dorado<br>
+              <span class="titulo-color">Significado:</span><br>
+              El asesor religioso representa en su pañoleta el Color Blanco de la Vestimenta papal, que significa la
+              pureza en el alma, en el borde Rojo la Sangre que Cristo derramo por nosotros y que es fuente de salvación
+              y en el color Dorado representa a Cristo Sacerdote y Rey.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Egresado Exodito -->
+    <div class="modal fade" id="modalEgresadoExodito" tabindex="-1" aria-labelledby="egresadoExoditoLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="egresadoExoditoLabel">Cargo Exodito Egresado</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/ExoditoEgresado.png" alt="Egresado Exodito" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Amarillo con Blanco<br>
+              <span class="titulo-color">Significado:</span><br>
+              El color amarillo representará el origen de la Santa Sede, el Vaticano en donde habita el Vicario de
+              Cristo en la Tierra. Color Blanco simboliza la Gloria de Dios, el haber alcanzado la tierra prometida por
+              Dios, el vivir con Cristo Resucitado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Dirigente Egresado -->
+    <div class="modal fade" id="modalDirigenteEgresado" tabindex="-1" aria-labelledby="dirigenteEgresadoLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="dirigenteEgresadoLabel">Cargo Dirigente Egresado</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/DiriEgresado.png" alt="Dirigente Egresado" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Amarillo con Blanco y Rojo<br>
+              <span class="titulo-color">Significado:</span><br>
+              Representa de igual manera los colores del vaticano, en el caso del borde rojo la Pasión y Muerte de
+              nuestro Señor Jesus y el Color Blanco la Gloria de Dios, el haber alcanzado la tierra prometida por Dios,
+              el vivir con Cristo Resucitado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Egresados Asesores -->
+    <div class="modal fade" id="modalEgresadosAsesores" tabindex="-1" aria-labelledby="egresadosAsesoresLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 bg-dark text-white">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="egresadosAsesoresLabel">Cargo Asesores Egresados</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+              aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="../Pañoletas/AsesorEgresado.png" alt="Egresados Asesores" class="img-fluid mb-3">
+            <p><span class="titulo-color">Color:</span><br>
+              Amarillo con Rojo y Dorado<br>
+              <span class="titulo-color">Significado:</span><br>
+              Se hace alusión al color amarillo como el origen de la Santa Sede, el borde rojo representará la Sangre de
+              Nuestro Señor derramada para nuestra Salvación y el Color Dorado Representa a Cristo Sacerdote y Rey
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Footer  -->
+  <footer>
+    <img src="../img/LOGOpng.png" alt="Logo pequeño Éxodo Lolek" />
+    <p>Síguenos en:</p>
+    <a href="https://www.facebook.com/share/1ErPQMrgak/" aria-label="Facebook" target="_blank"
+      rel="noopener">Facebook</a> |
+    <a href="https://www.instagram.com/exodololek?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+      aria-label="Instagram" target="_blank" rel="noopener">Instagram</a> |
+    <a href="https://www.tiktok.com/@exodo.lolek?_t=ZS-8xRqLAcJMGI&_r=1" aria-label="Twitter" target="_blank"
+      rel="noopener">TikTok</a>
+    <p>Contacto: contacto@exodolo lek.mx | Tel: +52 123 456 7890</p>
+  </footer>
+
+  <!-- Modal Iniciar Sesión -->
+  <!-- ✅ Modal Iniciar Sesión -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Iniciar Sesión</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="inputUsuario" class="form-label">Correo o Teléfono</label>
+              <input type="text" class="form-control" id="inputUsuario" placeholder="Ingresa tu correo o teléfono" />
+            </div>
+            <div class="mb-3">
+              <label for="inputContrasena" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="inputContrasena" placeholder="Ingresa tu contraseña" />
+              <a href="#" class="forgot-pass">¿Olvidaste tu contraseña?</a>
+            </div>
+            <button type="submit" class="btn btn-login">Entrar</button>
+
+            <!-- ✅ Enlace para registrarse -->
+            <p class="register-link">
+              ¿Aún no tienes cuenta?
+              <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">
+                Regístrate aquí
+              </a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Modal Registro -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerModalLabel">Crear Cuenta</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="inputNombre" class="form-label">Nombre completo</label>
+              <input type="text" class="form-control" id="inputNombre" placeholder="Ingresa tu nombre" />
+            </div>
+            <div class="mb-3">
+              <label for="inputCorreo" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="inputCorreo" placeholder="Ingresa tu correo" />
+            </div>
+            <div class="mb-3">
+              <label for="inputTelefono" class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" id="inputTelefono" placeholder="Ingresa tu teléfono" />
+            </div>
+            <div class="mb-3">
+              <label for="inputContrasenaReg" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="inputContrasenaReg" placeholder="Crea una contraseña" />
+            </div>
+            <button type="submit" class="btn btn-login">Registrarse</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script para abrir modal anidado -->
+
+  <script>
+    function abrirModalConCierre(idModalActual, idModalNuevo) {
+      const modalActualEl = document.getElementById(idModalActual);
+      const modalActual = bootstrap.Modal.getInstance(modalActualEl);
+      modalActual.hide();
+
+      modalActualEl.addEventListener('hidden.bs.modal', () => {
+        const nuevoModal = new bootstrap.Modal(document.getElementById(idModalNuevo));
+        nuevoModal.show();
+      }, { once: true });
+    }
+  </script>
+  <!-- Validación básica del login -->
+  <script>
+    // Validación básica para el formulario de login
+    document.querySelector('#loginModal form').addEventListener('submit', function (e) {
+      e.preventDefault(); // Evita que recargue la página
+
+      const usuario = document.getElementById('inputUsuario').value.trim();
+      const contrasena = document.getElementById('inputContrasena').value.trim();
+
+      if (!usuario || !contrasena) {
+        alert('Por favor, completa todos los campos.');
+        return;
+      }
+
+      // Aquí iría la lógica real de autenticación (por ahora muestra alerta)
+      alert('Inicio de sesión exitoso.');
+
+      // Cierra el modal después de iniciar sesión
+      const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+      modal.hide();
+    });
+  </script>
+
+  <!-- Bootstrap JS y Popper -->
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
